@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @font-face {
+    font-family: 'Helvetica';
+    src: local('Helvetica Neue'), local('Helvetica'), local('Arial');
+    font-weight: normal;
+    font-style: normal;
+  }
+  
+  body {
+    @apply bg-black text-white font-sans;
+  }
+
+  html.elder-mode {
+    font-size: 20px !important;
+  }
+  html.elder-mode .glass, 
+  html.elder-mode .glass-card, 
+  html.elder-mode .glass-dark {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.6) !important;
+    border-width: 2px !important;
+  }
+  html.elder-mode button, 
+  html.elder-mode select, 
+  html.elder-mode input, 
+  html.elder-mode textarea {
+    font-weight: 800 !important;
+    border-width: 2px !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] rounded-2xl;
+  }
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+}
